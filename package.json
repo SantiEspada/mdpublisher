@@ -1,0 +1,25 @@
+{
+  "name": "mdpublisher",
+  "version": "0.1.0",
+  "description": "Tool to publish books and more from markdown sources",
+  "type": "module",
+  "main": "dist/cli.js",
+  "bin": {
+    "mdpublisher": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "bun build src/cli.ts --outdir dist --target node --format esm",
+    "dev": "bun run src/cli.ts",
+    "type-check": "tsc --noEmit",
+    "postinstall": "node node_modules/puppeteer/install.mjs"
+  },
+  "dependencies": {
+    "commander": "^11.1.0",
+    "marked": "^11.2.0",
+    "puppeteer": "^24.26.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.23",
+    "typescript": "^5.9.3"
+  }
+}
