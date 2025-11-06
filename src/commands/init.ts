@@ -1,6 +1,7 @@
-import { mkdir, writeFile } from "fs/promises";
+import { mkdir, writeFile, copyFile } from "fs/promises";
 import { join } from "path";
 import { getDefaultConfig } from "../core/project";
+import { getTemplatesPath } from "../core/paths";
 
 export async function initCommand(
   projectPath: string,
@@ -66,13 +67,23 @@ Happy writing! 📚
       "utf-8"
     );
 
+    // Copy template default to project
+    const templateSource = join(
+      getTemplatesPath(),
+      "default",
+      "template.html"
+    );
+    const templateDest = join(projectPath, "template.html");
+    await copyFile(templateSource, templateDest);
+
     console.log("✓ Project initialized successfully!");
     console.log("\nProject structure:");
     console.log(`  ${projectPath}/`);
-    console.log("  ├── mdpublisher.config.json");
-    console.log("  ├── content/");
-    console.log("  │   └── 01-intro.md");
-    console.log("  └── output/");
+    console.log("  |-- mdpublisher.config.json");
+    console.log("  |-- template.html");
+    console.log("  |-- content/");
+    console.log("  |   |-- 01-intro.md");
+    console.log("  `-- output/");
     console.log("\nNext steps:");
     console.log("  1. Edit content files in content/");
     console.log("  2. Update mdpublisher.config.json");

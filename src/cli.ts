@@ -16,9 +16,15 @@ program
   .command("init")
   .description("Initialize a new mdpublisher project")
   .argument("[path]", "Project path", ".")
-  .option("-n, --name <name>", "Project name")
+  .option("-n, --name <name>", "Project name (creates a folder with this name if path not provided)")
   .action(async (path: string, options: { name?: string }) => {
-    const projectPath = resolve(process.cwd(), path);
+    let projectPath: string;
+    // If name is provided and path is default (.), create folder with name
+    if (options.name && path === ".") {
+      projectPath = resolve(process.cwd(), options.name);
+    } else {
+      projectPath = resolve(process.cwd(), path);
+    }
     try {
       await initCommand(projectPath, options);
     } catch (error) {
