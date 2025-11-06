@@ -7,6 +7,7 @@ import type {
   ProjectConfig,
 } from "../types/index";
 import { generateEpubTableOfContentsHtml } from "./toc";
+import { CHECK } from "./unicode";
 
 export async function generateEpub(
   processedContent: ProcessedContent,
@@ -162,7 +163,7 @@ export async function generateEpub(
     // Write the buffer to the output file
     await writeFile(outputPath, epubBuffer);
 
-    console.log(`✓ EPUB generated: ${outputPath}`);
+    console.log(`${CHECK} EPUB generated: ${outputPath}`);
   } catch (error) {
     throw new Error(`EPUB generation failed: ${(error as Error).message}`);
   }

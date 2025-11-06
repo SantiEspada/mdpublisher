@@ -5,6 +5,7 @@ import type {
   ProcessedContent,
   ProjectConfig,
 } from "../types/index";
+import { CHECK } from "./unicode";
 
 export async function generateHtml(
   processedContent: ProcessedContent,
@@ -18,5 +19,5 @@ export async function generateHtml(
   // Write the HTML content directly
   await writeFile(outputPath, processedContent.html, "utf-8");
 
-  console.log(`✓ HTML generated: ${outputPath}`);
+  console.log(`${CHECK} HTML generated: ${outputPath}`);
 }

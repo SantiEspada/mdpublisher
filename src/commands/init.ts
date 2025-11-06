@@ -2,6 +2,7 @@ import { mkdir, writeFile, readdir, copyFile } from "fs/promises";
 import { join } from "path";
 import { getDefaultConfig } from "../core/project";
 import { getTemplatesPath } from "../core/paths";
+import { CHECK } from "../core/unicode";
 
 export async function initCommand(
   projectPath: string,
@@ -90,7 +91,7 @@ Happy writing! 📚
     
     await copyDirectory(templateSourceDir, templateDestDir);
 
-    console.log("✓ Project initialized successfully!");
+    console.log(`${CHECK} Project initialized successfully!`);
     console.log("\nProject structure:");
     console.log(`  ${projectPath}/`);
     console.log("  |-- mdpublisher.config.json");
