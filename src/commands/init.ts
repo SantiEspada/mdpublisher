@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from "fs/promises";
 import { join } from "path";
-import { getDefaultConfig } from "../core/project.js";
+import { getDefaultConfig } from "../core/project";
 
 export async function initCommand(
   projectPath: string,

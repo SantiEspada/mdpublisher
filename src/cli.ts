@@ -2,8 +2,8 @@
 
 import { Command } from "commander";
 import { resolve } from "path";
-import { buildCommand } from "./commands/build.js";
-import { initCommand } from "./commands/init.js";
+import { buildCommand } from "./commands/build";
+import { initCommand } from "./commands/init";
 
 const program = new Command();
 
@@ -28,7 +28,7 @@ program
 
 program
   .command("build")
-  .description("Build PDF from markdown sources")
+  .description("Build PDF or EPUB from markdown sources")
   .argument("[path]", "Project path", ".")
   .action(async (path: string) => {
     const projectPath = resolve(process.cwd(), path);

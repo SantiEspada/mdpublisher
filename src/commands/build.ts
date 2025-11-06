@@ -1,12 +1,14 @@
 import { join } from "path";
-import { convertMarkdownToHtml } from "../core/markdown.js";
-import { generatePdf } from "../core/pdf.js";
-import { discoverContentFiles, loadProjectConfig } from "../core/project.js";
-import { loadTemplate } from "../core/template.js";
+import { generateEpub } from "../core/epub";
+import { generateHtml } from "../core/html";
+import { convertMarkdownToHtml } from "../core/markdown";
+import { generatePdf } from "../core/pdf";
+import { discoverContentFiles, loadProjectConfig } from "../core/project";
+import { loadTemplate } from "../core/template";
 
 export async function buildCommand(projectPath: string): Promise<void> {
   try {
-    console.log("📚 Building PDF from markdown sources...\n");
+    console.log("📚 Building publication from markdown sources...\n");
 
     // 1. Load project configuration
     console.log("→ Loading project configuration...");
@@ -27,12 +29,12 @@ export async function buildCommand(projectPath: string): Promise<void> {
       throw new Error("No markdown files found in content directory");
     }
 
-    // 3. Load template
+    // 3. Load template (always needed, uses default if not specified)
     console.log("→ Loading template...");
     const template = await loadTemplate(config.template);
     console.log(`  Template: ${config.template}\n`);
 
-    // 4. Convert markdown to HTML
+    // 4. Convert markdown to HTML (once, for all formats)
     console.log("→ Converting markdown to HTML...");
     const processedContent = await convertMarkdownToHtml(
       contentFiles,
@@ -44,16 +46,22 @@ export async function buildCommand(projectPath: string): Promise<void> {
     // 5. Generate outputs
     console.log(`→ Generating ${config.outputs.length} output(s)...\n`);
 
-    for (const output of config.outputs) {
-      const outputPath = join(projectPath, output.path, output.filename);
+          for (const output of config.outputs) {
+            const outputPath = join(projectPath, output.path, output.filename);
 
-      if (output.format === "pdf") {
-        console.log(`  → Building PDF: ${output.filename}`);
-        await generatePdf(processedContent, outputPath, output);
-      } else {
-        console.log(`  ⚠ Skipping unsupported format: ${output.format}`);
-      }
-    }
+            if (output.format === "pdf") {
+              console.log(`  → Building PDF: ${output.filename}`);
+              await generatePdf(processedContent, outputPath, output, config);
+            } else if (output.format === "epub") {
+              console.log(`  → Building EPUB: ${output.filename}`);
+              await generateEpub(processedContent, outputPath, output, config);
+            } else if (output.format === "html") {
+              console.log(`  → Building HTML: ${output.filename}`);
+              await generateHtml(processedContent, outputPath, output, config);
+            } else {
+              console.log(`  ⚠ Skipping unsupported format: ${output.format}`);
+            }
+          }
 
     console.log("\n✅ Build completed successfully!");
     console.log(

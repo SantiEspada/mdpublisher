@@ -7,6 +7,10 @@
     "source": "./content",
     "order": "auto"
   },
+  "toc": {
+    "enabled": true,
+    "title": "Table of Contents"
+  },
   "outputs": [
     {
       "filename": "guia-mindfulness-educadores.pdf",
@@ -37,6 +41,11 @@
           "left": "15mm"
         }
       }
+    },
+    {
+      "filename": "guide.epub",
+      "path": "./output",
+      "format": "epub"
     }
   ]
 }

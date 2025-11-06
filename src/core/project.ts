@@ -1,6 +1,6 @@
 import { readdir, readFile } from "fs/promises";
 import { join } from "path";
-import type { ContentFile, ProjectConfig } from "../types/index.js";
+import type { ContentFile, ProjectConfig } from "../types/index";
 
 export async function loadProjectConfig(
   projectPath: string

@@ -15,6 +15,7 @@
 - **Bun**: Fast JavaScript runtime
 - **marked**: Markdown parser
 - **puppeteer**: PDF generation via HTML/CSS rendering
+- **epub-gen-memory**: EPUB generation from HTML content (TypeScript)
 
 ## Current Features (MVP)
 
@@ -22,11 +23,12 @@
 - ✅ Project-based workflow with config files
 - ✅ Automatic content discovery from markdown files
 - ✅ PDF generation with professional styling
+- ✅ EPUB generation with table of contents
+- ✅ HTML export with optional template
 - ✅ Default template with cover page
 - ✅ Git-based versioning support
 - ⏳ Web panel (future)
 - ⏳ Multiple templates (future)
-- ⏳ eBook formats (future)
 
 ## Quick Start
 
@@ -46,7 +48,7 @@ bun run build
 # Initialize a new project
 bun run dev init my-guide --name "My Awesome Guide"
 
-# Build PDF from project
+# Build PDF or EPUB from project
 bun run dev build my-guide
 
 # Or use the example project
@@ -64,16 +66,65 @@ my-guide/
 │   ├── 01-intro.md
 │   ├── 02-main.md
 │   └── 03-conclusion.md
-└── output/                   # Generated PDFs
+└── output/                   # Generated files
     ├── guide.pdf            # A4 print version
-    └── guide-mobile.pdf     # A5 mobile version
+    ├── guide-mobile.pdf     # A5 mobile version
+    └── guide.epub           # EPUB ebook version
 ```
 
 The config supports multiple output formats from the same content:
 
-- Different page sizes (A4, A5, Letter, Legal)
-- Custom margins
-- Future: ePub, HTML formats
+- **PDF**: Different page sizes (A4, A5, Letter, Legal), custom margins
+- **EPUB**: Table of contents, custom CSS, cover images
+- **HTML**: Standalone HTML files with optional template
+
+### Configuration Example
+
+Here's an example `mdpublisher.config.json` with both PDF and EPUB outputs:
+
+```json
+{
+  "title": "My Guide",
+  "author": "Author Name",
+  "version": "1.0.0",
+  "template": "default",
+  "content": {
+    "source": "./content",
+    "order": "auto"
+  },
+  "outputs": [
+    {
+      "filename": "guide.pdf",
+      "path": "./output",
+      "format": "pdf",
+      "pdf": {
+        "format": "A4",
+        "printBackground": true,
+        "margin": {
+          "top": "20mm",
+          "right": "20mm",
+          "bottom": "20mm",
+          "left": "20mm"
+        }
+      }
+    },
+    {
+      "filename": "guide.epub",
+      "path": "./output",
+      "format": "epub",
+      "epub": {
+        "toc": true,
+        "tocTitle": "Table of Contents"
+      }
+    },
+    {
+      "filename": "guide.html",
+      "path": "./output",
+      "format": "html"
+    }
+  ]
+}
+```
 
 ## Documentation
 
@@ -91,14 +142,16 @@ See `examples/sample-guide/` for a complete example project (a mindfulness guide
 ### Current (MVP)
 
 - Basic CLI with init/build commands
-- Simple PDF generation
+- PDF generation with customizable page sizes
+- EPUB generation with table of contents
+- HTML export with optional template
 - Single default template
+- Unified HTML processing (generated once, used for all formats)
 
 ### Future Iterations
 
 - Multiple template support (book, guide, course material)
 - Special pages (cover, back cover, indexes)
-- Multiple output formats (ePub, HTML)
 - Web panel for visual editing
 - Advanced styling and theming
 - Image optimization

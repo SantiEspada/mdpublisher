@@ -1,12 +1,17 @@
 import { mkdir } from "fs/promises";
 import { dirname } from "path";
 import puppeteer from "puppeteer";
-import type { OutputConfig, ProcessedContent } from "../types/index.js";
+import type {
+  OutputConfig,
+  ProcessedContent,
+  ProjectConfig,
+} from "../types/index";
 
 export async function generatePdf(
   processedContent: ProcessedContent,
   outputPath: string,
-  outputConfig: OutputConfig
+  outputConfig: OutputConfig,
+  config: ProjectConfig
 ): Promise<void> {
   // Ensure output directory exists
   await mkdir(dirname(outputPath), { recursive: true });
