@@ -31,7 +31,7 @@ export async function buildCommand(projectPath: string): Promise<void> {
 
     // 3. Load template (always needed, uses default if not specified)
     console.log("→ Loading template...");
-    const template = await loadTemplate(config.template);
+    const template = await loadTemplate(config.template, projectPath);
     console.log(`  Template: ${config.template}\n`);
 
     // 4. Convert markdown to HTML (once, for all formats)

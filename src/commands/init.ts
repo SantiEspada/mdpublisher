@@ -1,4 +1,4 @@
-import { mkdir, writeFile, copyFile } from "fs/promises";
+import { mkdir, writeFile, readdir, copyFile } from "fs/promises";
 import { join } from "path";
 import { getDefaultConfig } from "../core/project";
 import { getTemplatesPath } from "../core/paths";
@@ -67,20 +67,36 @@ Happy writing! 📚
       "utf-8"
     );
 
-    // Copy template default to project
-    const templateSource = join(
-      getTemplatesPath(),
-      "default",
-      "template.html"
-    );
-    const templateDest = join(projectPath, "template.html");
-    await copyFile(templateSource, templateDest);
+    // Copy template default directory to project
+    const templateSourceDir = join(getTemplatesPath(), "default");
+    const templateDestDir = join(projectPath, "templates", "default");
+    
+    // Recursively copy template directory
+    async function copyDirectory(src: string, dest: string): Promise<void> {
+      await mkdir(dest, { recursive: true });
+      const entries = await readdir(src, { withFileTypes: true });
+      
+      for (const entry of entries) {
+        const srcPath = join(src, entry.name);
+        const destPath = join(dest, entry.name);
+        
+        if (entry.isDirectory()) {
+          await copyDirectory(srcPath, destPath);
+        } else {
+          await copyFile(srcPath, destPath);
+        }
+      }
+    }
+    
+    await copyDirectory(templateSourceDir, templateDestDir);
 
     console.log("✓ Project initialized successfully!");
     console.log("\nProject structure:");
     console.log(`  ${projectPath}/`);
     console.log("  |-- mdpublisher.config.json");
-    console.log("  |-- template.html");
+    console.log("  |-- templates/");
+    console.log("  |   `-- default/");
+    console.log("  |       `-- template.html");
     console.log("  |-- content/");
     console.log("  |   |-- 01-intro.md");
     console.log("  `-- output/");

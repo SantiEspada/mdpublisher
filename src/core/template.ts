@@ -1,8 +1,31 @@
 import { readFile } from "fs/promises";
 import { join } from "path";
+import { existsSync } from "fs";
 import { getTemplatesPath } from "./paths";
 
-export async function loadTemplate(templateName: string): Promise<string> {
+export async function loadTemplate(
+  templateName: string,
+  projectPath?: string
+): Promise<string> {
+  // First, try to load from project directory if projectPath is provided
+  if (projectPath) {
+    // Try templates/{templateName}/template.html in project
+    const projectTemplatePath = join(
+      projectPath,
+      "templates",
+      templateName,
+      "template.html"
+    );
+    if (existsSync(projectTemplatePath)) {
+      try {
+        return await readFile(projectTemplatePath, "utf-8");
+      } catch (error) {
+        // Fall through to package template
+      }
+    }
+  }
+
+  // Fall back to package templates
   const templatePath = join(
     getTemplatesPath(),
     templateName,
