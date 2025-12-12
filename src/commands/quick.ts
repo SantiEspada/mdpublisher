@@ -102,6 +102,7 @@ function escapeHtml(text: string): string {
 
 export interface QuickOptions {
   a4?: boolean;
+  output?: string;
 }
 
 export async function quickCommand(
@@ -127,11 +128,26 @@ export async function quickCommand(
 
     const filename = basename(markdownPath);
     const directory = dirname(markdownPath);
-    const outputFilename = filename.replace(/\.md$/, ".pdf");
-    const outputPath = join(directory, outputFilename);
+
+    // Use custom output path if provided, otherwise default to same directory
+    let outputPath: string;
+    let outputFilename: string;
+
+    if (options.output) {
+      outputPath = options.output;
+      outputFilename = basename(outputPath);
+      // Ensure .pdf extension
+      if (!outputFilename.endsWith(".pdf")) {
+        outputPath = `${outputPath}.pdf`;
+        outputFilename = `${outputFilename}.pdf`;
+      }
+    } else {
+      outputFilename = filename.replace(/\.md$/, ".pdf");
+      outputPath = join(directory, outputFilename);
+    }
 
     console.log(`${ARROW} Input: ${filename}`);
-    console.log(`${ARROW} Output: ${outputFilename}`);
+    console.log(`${ARROW} Output: ${outputPath}`);
     console.log(`${ARROW} Format: ${formatLabel}\n`);
 
     // 2. Read markdown content
@@ -200,7 +216,7 @@ export async function quickCommand(
     // 8. Output config - A4 for print, A5 for mobile
     const outputConfig: OutputConfig = {
       filename: outputFilename,
-      path: directory,
+      path: dirname(outputPath),
       format: "pdf",
       pdf: useA4
         ? {

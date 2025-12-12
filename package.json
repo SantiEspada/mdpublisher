@@ -1,6 +1,6 @@
 {
   "name": "mdpublisher",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Tool to publish books and more from markdown sources",
   "type": "module",
   "main": "dist/cli.js",

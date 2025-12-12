@@ -54,12 +54,17 @@ mdpublisher -q my-notes.md
 
 # A4 format - for printing
 mdpublisher --quick my-notes.md --a4
+
+# Custom output path/name
+mdpublisher -q my-notes.md -o ./output/custom-name.pdf
+mdpublisher -q my-notes.md --output report.pdf --a4
 ```
 
-This will create `my-notes.pdf` in the same folder. Quick mode:
+This will create `my-notes.pdf` in the same folder (or your custom path). Quick mode:
 
 - **A5 format** by default (perfect for phones/tablets)
 - **A4 format** with `--a4` flag (for printing)
+- **Custom output** with `-o, --output` flag
 - **No cover page** - content starts immediately
 - **No configuration needed** - just point to your .md file
 
