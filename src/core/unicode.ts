@@ -10,4 +10,5 @@ export const CHECK_BOX = String.fromCodePoint(0x2705); // ✅
 export const CROSS_BOX = String.fromCodePoint(0x274c); // ❌
 export const DOCUMENT = String.fromCodePoint(0x1f4c4); // 📄
 export const WARNING = String.fromCodePoint(0x26a0); // ⚠
+export const LIGHTNING = String.fromCodePoint(0x26a1, 0xfe0f); // ⚡️ (with emoji variant selector)
 

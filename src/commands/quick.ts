@@ -4,7 +4,7 @@ import { marked } from "marked";
 import { basename, dirname, join } from "path";
 import { generatePdf } from "../core/pdf";
 import { loadTemplate } from "../core/template";
-import { ARROW, CHECK_BOX, CROSS_BOX, DOCUMENT } from "../core/unicode";
+import { ARROW, CHECK_BOX, CROSS_BOX, DOCUMENT, LIGHTNING } from "../core/unicode";
 import type {
   OutputConfig,
   ProcessedChapter,
@@ -114,7 +114,7 @@ export async function quickCommand(
     const formatLabel = useA4 ? "A4 (print)" : "A5 (mobile)";
 
     console.log(
-      `⚡ Quick mode: generating ${formatLabel} PDF from markdown...\n`
+      `${LIGHTNING} Quick mode: generating ${formatLabel} PDF from markdown...\n`
     );
 
     // 1. Validate file exists
