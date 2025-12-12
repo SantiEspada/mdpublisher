@@ -20,6 +20,7 @@
 ## Current Features (MVP)
 
 - ✅ CLI tool for project management
+- ✅ **Quick mode**: instant A5 PDF from single markdown file
 - ✅ Project-based workflow with config files
 - ✅ Automatic content discovery from markdown files
 - ✅ PDF generation with professional styling
@@ -42,7 +43,29 @@ bun install
 bun run build
 ```
 
-### Usage
+### Quick Mode (Single File)
+
+For simple documents, use quick mode to instantly convert a markdown file to PDF:
+
+```bash
+# A5 format (default) - great for phones/tablets
+mdpublisher --quick my-notes.md
+mdpublisher -q my-notes.md
+
+# A4 format - for printing
+mdpublisher --quick my-notes.md --a4
+```
+
+This will create `my-notes.pdf` in the same folder. Quick mode:
+
+- **A5 format** by default (perfect for phones/tablets)
+- **A4 format** with `--a4` flag (for printing)
+- **No cover page** - content starts immediately
+- **No configuration needed** - just point to your .md file
+
+### Project Mode (Full Control)
+
+For books, guides, or multi-file projects:
 
 ```bash
 # Initialize a new project
