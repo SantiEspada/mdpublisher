@@ -50,7 +50,7 @@ The mdpublisher MVP has been successfully implemented with all planned features.
 ## Project Structure
 
 ```
-sandbox/tools/mdpublisher/
+mdpublisher/
 ├── src/
 │   ├── cli.ts                  # CLI entry point ✓
 │   ├── commands/

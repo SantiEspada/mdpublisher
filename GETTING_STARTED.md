@@ -3,7 +3,8 @@
 ## Installation
 
 ```bash
-cd sandbox/tools/mdpublisher
+git clone https://github.com/SantiEspada/mdpublisher.git
+cd mdpublisher
 bun install
 ```
 
